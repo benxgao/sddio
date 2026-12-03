@@ -29,7 +29,7 @@ that has stopped mattering can be found and retired instead of outliving its use
 
 ## F3 — An upgrade keeps three files a fresh install never has
 
-- **Saw** (2026-11-23, `small-talk-agents`, 0.2.1 → 0.3.0) — after the upgrade: 17 files under
+- **Saw** (2026-11-23, `a consumer repository`, 0.2.1 → 0.3.0) — after the upgrade: 17 files under
   `.sddio/`; a fresh 0.3.0 install in `/tmp`: 13. The three extras are `context/README.md`,
   `context/preferences.md`, `context/roadmap.md`. No command ever mentions them again.
 - **Means** — the withhold list is a build-time decision with no install-time counterpart, so the
@@ -44,7 +44,7 @@ that has stopped mattering can be found and retired instead of outliving its use
 
 ## F4 — `config.json` keeps a field the template stopped declaring
 
-- **Saw** (2026-11-23, `small-talk-agents`) — after the upgrade the file still carries
+- **Saw** (2026-11-23, `a consumer repository`) — after the upgrade the file still carries
   `reconcileCursor.previousCommit`, and `init --dry-run` reports the file **skipped**, not rewritten.
 - **Means** — `mergeConfig` copies the whole cursor object and then compares the result with the
   file, so the copy equals the original and the file never converges on the shipped shape.
@@ -62,7 +62,7 @@ that has stopped mattering can be found and retired instead of outliving its use
 | Suite before the first edit | `cd packages/cli && npm test` | `# pass 64`, `# fail 0` | 2026-11-23 |
 | Entries in this repository | `node packages/cli/dist/cli.js start` | `entries 9 SPEC, 12 ADR, 1 DISC` | 2026-11-23 |
 | Files, fresh install | `find .sddio -type f \| wc -l` (in `/tmp/sddio-fresh`) | `13` | 2026-11-23 |
-| Files, after upgrading | same, in `small-talk-agents` | `17` | 2026-11-23 |
+| Files, after upgrading | same, in `a consumer repository` | `17` | 2026-11-23 |
 | Version numbers in one install | `grep -rn 'schemaVersion\|schema version:' .sddio` | `3` in `config.json`, `1.0.0` in `.schema/` | 2026-11-23 |
 | Suite after P4 | `cd packages/cli && npm test` | `# pass 74`, `# fail 0` | 2026-11-23 |
 | Orphans reported on an upgraded tree | `init --dry-run --dir /tmp/pv-upgrade` | `orphaned 3`, `skipped 16` | 2026-11-23 |

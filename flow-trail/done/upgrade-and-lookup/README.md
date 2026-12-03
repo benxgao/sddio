@@ -59,7 +59,7 @@ What must hold when this card closes, and be checked again after every release.
   announcement. Where it went: P3, and one line in the release note.
 - **`sddio_docs/` is deliberately out of scope** — it is user-owned, so a stale `spec_100.md` is not
   the installer's problem. Unproven: whether that is the same class of failure wearing another name.
-- **One consumer measured** — the upgrade half rests on `small-talk-agents` alone. A second 0.2.x
+- **One consumer measured** — the upgrade half rests on one consumer repository alone. A second 0.2.x
   tree with a hand-edited `preferences.md` may show a case the fixture does not.
 - **`diff` has no directory-shaped test** — it selects entries with the same function, so it inherits
   the fix and none of the coverage. Where it went: nothing yet; it is the next thing to break quietly.

@@ -78,7 +78,7 @@ None of that is a memory problem. It is a storage problem: the context and the d
 
 sddio records what was settled. It has no opinion about the moment the work settled, so `init` asks once — who tells sddio to reconcile — and stores the answer in `config.json` as a declaration. sddio never calls that hook and does not depend on it: `hooks: []` is a complete answer, and the workspace then goes stale until someone runs the check by hand.
 
-One hook ships today, [`flow-trail`](https://github.com/benxgao/flow-trail): a board of folders in git, where closing a card is a `git mv` and that same moment is the cue to reconcile.
+One hook ships today, [`flow-trail`](https://github.com/benxgao/flow-trail): a board of folders in git, where closing a card is a `git mv` and that same moment is the cue to reconcile. Install it into a project that already has sddio and its installer declares the hook here, in `AGENTS.md`, so the cue is written down where an upgrade does not reach it.
 
 | Where the cue comes from | Fires when            | Sees                       | Writes anything down            |
 | ------------------------ | --------------------- | -------------------------- | ------------------------------- |
@@ -152,6 +152,8 @@ AGENTS.md                # sddio block appended; it carries the pinned command
 | A docs folder      | notes, written once                | your repository            | the facts do not change               |
 | A skill            | how to do the work                 | every repository           | the process should travel with you    |
 | Spec Kit, OpenSpec | a feature's plan                   | one change at a time       | you are building one feature          |
+| [walk-through](https://github.com/benxgao/walk-through) | what the product is, in a person's words | your repository | nobody agrees what the product is for |
+| [flow-trail](https://github.com/benxgao/flow-trail) | what is in flight, and why | your repository, in git | the reason behind a choice, months later |
 | sddio              | what this project decided, and why | your repository, any agent | the reason has to outlive the session |
 
 A docs folder's problem is currency: notes are written once and read for a year, and nothing compares them with the code they describe. sddio compares them at the start of every session, and names the ones the last commits made stale.
@@ -161,6 +163,8 @@ Per-agent memory is the same story one layer down: Claude Code keeps one, Codex 
 A skill and sddio answer different questions. A skill tells the agent how to do a piece of work and is written to hold in every repository; sddio records what this one project already decided, and why. Both are Markdown read at session start, so neither stands in for the other. Nothing is installed into the agent: `AGENTS.md` is the only integration point, and sddio never writes into an agent's configuration directory.
 
 Spec Kit runs a feature through `constitution → specify → plan → tasks → implement → converge`; OpenSpec gives each change its own folder. Both expect you to start the process when work begins. sddio keeps one standing set of requirements, decisions and open questions, and has no per-feature command: every session compares the cursor with `HEAD` and reconciles only the commits that moved. Checked in November 2026; both projects move quickly, so check their docs before quoting this.
+
+Two neighbours answer the other questions. [`walk-through`](https://github.com/benxgao/walk-through) keeps one `journey.md` saying what the product is for and who it is for — a person's words, which no command can falsify, so it stays out of `SPEC`. [`flow-trail`](https://github.com/benxgao/flow-trail) keeps what is in flight. sddio records what was settled, not what is being built; each of the three lives in its own folder.
 
 ## What it does not do
 
@@ -208,6 +212,7 @@ The rest, including the objections: [`docs/faq.md`](docs/faq.md).
 
 - [`docs/faq.md`](docs/faq.md) — short answers: what it is, which agents it works with, what it does not do
 - [`flow-trail`](https://github.com/benxgao/flow-trail) — the hook `init` offers today, and the board it declares
+- [`walk-through`](https://github.com/benxgao/walk-through) — the product written down: what it is for, and for whom
 - [`packages/cli/README.md`](packages/cli/README.md) — commands, flags, what lands in a project
 - [`packages/cli/TESTING.md`](packages/cli/TESTING.md) — testing the packed tarball locally
 - [`sddio_docs/spec/spec_100.md`](sddio_docs/spec/spec_100.md) — the requirements this project holds itself to

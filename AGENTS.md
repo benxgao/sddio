@@ -14,3 +14,9 @@ This project uses sddio: the repository keeps what the code cannot say.
 Run `npx -y @sddio/cli@0.4.2 start` before changing code — it prints the entries that constrain this work.
 Read only what it names. No command? Read `.sddio/context/instructions.md` instead.
 <!-- sddio:end -->
+
+## Public repository boundary
+
+This repository is public. Do not copy private consumer names, paths, domains, transcripts, or
+requirements into its docs, examples, cards, or product record. Use generic descriptions or public
+project links instead.

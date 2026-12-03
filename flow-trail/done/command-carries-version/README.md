@@ -73,7 +73,7 @@ What must hold when this card closes, and be checked again after every release.
   The pin holds; the unversioned form is the one that drifts. In `findings.md`.
 - **A scratch directory is not a real repository.** The post-publish run had a `pyproject.toml` and
   one file; a Python tree with a virtualenv, a committed history and an existing `AGENTS.md` is
-  Ben's test, not this card's.
+  an external test case, not this card's.
 
 ## Where the proof lives
 
