@@ -7,7 +7,7 @@ The route table for this repository. Start here when the area is unknown.
 | Area                      | SPEC                              | ADR                             | What it covers                                              |
 | ------------------------- | --------------------------------- | ------------------------------- | ----------------------------------------------------------- |
 | Packaging                 | `SPEC-003`, `SPEC-004`, `SPEC-005` | `ADR-001`, `ADR-003`            | `init` output, overwrite policy, `AGENTS.md`, call modes    |
-| Entry contract            | `SPEC-016`                        | `ADR-012`                       | What earns an entry, bootstrap's floor                      |
+| Entry contract            | `SPEC-016`, `SPEC-019`            | `ADR-012`, `ADR-018`            | What earns an entry, and when coding creates one             |
 | Rules and instructions    | `SPEC-006`, `SPEC-007`            | `ADR-005`, `ADR-009`, `ADR-012` | Package-owned context, evidence travels with the rule       |
 | Cursor and reconciliation | `SPEC-010`                        | `ADR-006`                       | Two-commit cursor, failing loudly, reconciliation range     |
 | Hooks and workflow        | `SPEC-018`                        | `ADR-011`                       | A hook triggers updates; work lives in flow-trail           |

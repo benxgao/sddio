@@ -6,30 +6,29 @@
  * meant to be pasted verbatim into whatever coding agent is in use.
  *
  * Three outcomes, because the right next step differs:
- * - `bootstrap` — this run created files, so the workspace is new.
+ * - `first-task` — this run created files, so the workspace is ready for its first coding task.
  * - `reconcile` — only `.sddio/` changed, i.e. an upgrade; knowledge may be stale.
  * - `current` — nothing changed, so there is nothing to ask the agent to do.
  */
 
 const RULE = '─'.repeat(64);
 
-export const BOOTSTRAP_PROMPT = [
+export const FIRST_TASK_PROMPT = [
   'Read `.sddio/context/instructions.md` and follow it.',
   '',
-  'This project has just been initialised with sddio. Before any other work:',
+  'This project has just been initialised with sddio. The workspace is intentionally empty.',
+  'Do not run a project-wide bootstrap, ask initiation questions, or invent SPEC, ADR,',
+  'or DISCUSSION entries before coding.',
   '',
-  '1. Run the commit check in `.sddio/context/instructions/reconciliation.md`.',
-  '   `config.json` has no baseline yet, so the cursor is `unknown`.',
-  '2. Bootstrap as described in `instructions/bootstrap.md`, but do not describe the',
-  '   code back to me. Record only what the repository cannot say: a reversed',
-  '   decision and why, an outside constraint and its deadline, an abandoned path.',
-  '   At most six SPEC entries, each ending with `Not in the code:`.',
-  '3. Ask me up to three questions whose answers would change future work, and',
-  '   record at least one DISCUSSION (SPEC-016) for what stays open.',
+  'Start with the coding task below. While implementing it:',
+  '1. Read only the entries that `start` or `brief` names for the files you will touch.',
+  '2. Write an artifact only when this task settles durable knowledge that the code cannot',
+  '   say. Keep that artifact in the same change as the implementation.',
+  '3. If the task settles no such knowledge, leave `sddio_docs/` empty.',
   '',
-  'Report what you recorded, then set `reconcileCursor.lastProcessedCommit` in',
-  '`.sddio/context/config.json` to `HEAD` and commit it with the entries.',
-  'Amending that commit is safe: the baseline is recomputed from history each run.',
+  'After the task, follow `instructions/reconciliation.md`: update the cursor only when',
+  'the same change includes new or changed artifacts. Do not create artifacts merely',
+  'because implementation changed.',
   '',
   'Then answer this: <your first task>',
 ].join('\n');
@@ -47,11 +46,11 @@ export const RECONCILE_PROMPT = [
   'Then answer this: <your first task>',
 ].join('\n');
 
-export type NextStep = 'bootstrap' | 'reconcile' | 'current';
+export type NextStep = 'first-task' | 'reconcile' | 'current';
 
 export function selectNextStep(created: number, overwritten: number): NextStep {
   if (created > 0) {
-    return 'bootstrap';
+    return 'first-task';
   }
 
   return overwritten > 0 ? 'reconcile' : 'current';
@@ -62,7 +61,7 @@ export function renderNextStep(step: NextStep): string {
     return 'Already up to date. Nothing to hand to your agent until the next change.';
   }
 
-  const prompt = step === 'bootstrap' ? BOOTSTRAP_PROMPT : RECONCILE_PROMPT;
+  const prompt = step === 'first-task' ? FIRST_TASK_PROMPT : RECONCILE_PROMPT;
 
   return [RULE, 'Paste this into your coding agent', RULE, '', prompt].join('\n');
 }

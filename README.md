@@ -28,7 +28,7 @@ The three questions are the product. Copy them into a Notion page or a PR templa
 $ sddio start
 start  .
 cursor  current
-entries 9 SPEC, 10 ADR, 1 DISC
+entries 10 SPEC, 16 ADR, 1 DISC
 load    SPEC-005  Supported invocation modes  (2 refs)
         ADR-001   Two-root layout: `.sddio/` machine laye...
         SPEC-006  Instructions are package-owned  (2 refs)
@@ -78,6 +78,8 @@ None of that is a memory problem. It is a storage problem: the context and the d
 
 sddio records what was settled. It has no opinion about the moment the work settled, so `init` asks once — who tells sddio to reconcile — and stores the answer in `config.json` as a declaration. sddio never calls that hook and does not depend on it: `hooks: []` is a complete answer, and the workspace then goes stale until someone runs the check by hand.
 
+`init` does not create project artifacts. It leaves `sddio_docs/` empty and hands the first coding task to the agent; the agent writes a `SPEC`, `ADR` or `DISCUSSION` only when that task makes durable knowledge necessary.
+
 One hook ships today, [`flow-trail`](https://github.com/benxgao/flow-trail): a board of folders in git, where closing a card is a `git mv` and that same moment is the cue to reconcile. Install it into a project that already has sddio and its installer declares the hook here, in `AGENTS.md`, so the cue is written down where an upgrade does not reach it.
 
 | Where the cue comes from | Fires when            | Sees                       | Writes anything down            |
@@ -97,7 +99,7 @@ The rest is unglamorous: sddio needs some moment to be told, and a board people 
 npx -y @sddio/cli@latest init
 ```
 
-**One command, one question, one commit.** Nothing is added to the project: the CLI runs out of npm's cache, so a repository with no `package.json` — Python, Go, Rust — needs no special case, and `node_modules` never appears. `init` writes the scaffold, asks which hook should keep the workspace current — the default is `none`, and `flow-trail` is one answer away — and prints one prompt. It also writes the release it just ran into the `sddio` block of `AGENTS.md`, so every later session runs that same version instead of whatever `latest` means by then: the command is the lockfile. Do that once by hand if you want to see it.
+**One command, one question, one handoff.** Nothing is added to the project: the CLI runs out of npm's cache, so a repository with no `package.json` — Python, Go, Rust — needs no special case, and `node_modules` never appears. `init` writes the scaffold, asks which hook should keep the workspace current — the default is `none`, and `flow-trail` is one answer away — and prints a first-task prompt. It also writes the release it just ran into the `sddio` block of `AGENTS.md`, so every later session runs that same version instead of whatever `latest` means by then: the command is the lockfile. Do that once by hand if you want to see it.
 
 <details>
 <summary><b>Paste this into your coding agent</b></summary>
@@ -109,20 +111,19 @@ Paste this into your coding agent
 
 Read `.sddio/context/instructions.md` and follow it.
 
-This project has just been initialised with sddio. Before any other work:
+This project has just been initialised with sddio. The workspace is intentionally empty.
+Do not run a project-wide bootstrap, ask initiation questions, or invent SPEC, ADR,
+or DISCUSSION entries before coding.
 
-1. Run the commit check in `.sddio/context/instructions/reconciliation.md`.
-   `config.json` has no baseline yet, so the cursor is `unknown`.
-2. Bootstrap as described in `instructions/bootstrap.md`, but do not describe the
-   code back to me. Record only what the repository cannot say: a reversed
-   decision and why, an outside constraint and its deadline, an abandoned path.
-   At most six SPEC entries, each ending with `Not in the code:`.
-3. Ask me up to three questions whose answers would change future work, and
-   record at least one DISCUSSION (SPEC-016) for what stays open.
+Start with the coding task below. While implementing it:
+1. Read only the entries that `start` or `brief` names for the files you will touch.
+2. Write an artifact only when this task settles durable knowledge that the code cannot
+   say. Keep that artifact in the same change as the implementation.
+3. If the task settles no such knowledge, leave `sddio_docs/` empty.
 
-Report what you recorded, then set `reconcileCursor.lastProcessedCommit` in
-`.sddio/context/config.json` to `HEAD` and commit it with the entries.
-Amending that commit is safe: the baseline is recomputed from history each run.
+After the task, follow `instructions/reconciliation.md`: update the cursor only when
+the same change includes new or changed artifacts. Do not create artifacts merely
+because implementation changed.
 
 Then answer this: <your first task>
 ```

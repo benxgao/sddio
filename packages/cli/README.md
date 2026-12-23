@@ -2,7 +2,7 @@
 
 **A spec-driven development tool for coding agents. The spec lives in your repo.**
 
-`sddio` writes a context layer and a workspace into a project, then hands your agent the first instruction it needs. All of it is plain Markdown committed with your code: what the project requires (`SPEC`), why it's built this way (`ADR`), and what's still unresolved (`DISCUSSION`). Work in progress is deliberately not one of them — that belongs to your board.
+`sddio` writes a context layer and an empty workspace into a project, then hands your agent its first coding task. All of it is plain Markdown committed with your code: what the project requires (`SPEC`), why it's built this way (`ADR`), and what's still unresolved (`DISCUSSION`). Artifacts are written during implementation when the task makes them necessary; work in progress is deliberately not one of them — that belongs to your board.
 
 [Repository](https://github.com/benxgao/sddio) · [FAQ](https://github.com/benxgao/sddio/blob/master/docs/faq.md) · [How it works](https://github.com/benxgao/sddio#readme) · Node ≥ 18 · MIT
 
@@ -16,7 +16,7 @@ npx -y @sddio/cli@latest init
 
 Nothing is added to the project: the CLI runs from npm's cache, so a repository with no `package.json` — a Python, Go or Rust project — needs no special case and never gains `node_modules`. `init` records the release it ran in the `sddio` block of `AGENTS.md`, and that block is the command every later session runs: pinned, reviewable, and the only version record the project keeps.
 
-Then **paste the prompt `init` prints** into your coding agent. That step is what turns an empty scaffold into project knowledge. The files on their own do nothing.
+Then **paste the prompt `init` prints** into your coding agent with the first coding task. The task is what turns an empty scaffold into project knowledge; the files on their own do nothing.
 
 ```text
 ────────────────────────────────────────────────────────────────
@@ -25,20 +25,19 @@ Paste this into your coding agent
 
 Read `.sddio/context/instructions.md` and follow it.
 
-This project has just been initialised with sddio. Before any other work:
+This project has just been initialised with sddio. The workspace is intentionally empty.
+Do not run a project-wide bootstrap, ask initiation questions, or invent SPEC, ADR,
+or DISCUSSION entries before coding.
 
-1. Run the commit check in `.sddio/context/instructions/reconciliation.md`.
-   `config.json` has no baseline yet, so the cursor is `unknown`.
-2. Bootstrap as described in `instructions/bootstrap.md`, but do not describe the
-   code back to me. Record only what the repository cannot say: a reversed
-   decision and why, an outside constraint and its deadline, an abandoned path.
-   At most six SPEC entries, each ending with `Not in the code:`.
-3. Ask me up to three questions whose answers would change future work, and
-   record at least one DISCUSSION (SPEC-016) for what stays open.
+Start with the coding task below. While implementing it:
+1. Read only the entries that `start` or `brief` names for the files you will touch.
+2. Write an artifact only when this task settles durable knowledge that the code cannot
+   say. Keep that artifact in the same change as the implementation.
+3. If the task settles no such knowledge, leave `sddio_docs/` empty.
 
-Report what you recorded, then set `reconcileCursor.lastProcessedCommit` in
-`.sddio/context/config.json` to `HEAD` and commit it with the entries.
-Amending that commit is safe: the baseline is recomputed from history each run.
+After the task, follow `instructions/reconciliation.md`: update the cursor only when
+the same change includes new or changed artifacts. Do not create artifacts merely
+because implementation changed.
 
 Then answer this: <your first task>
 ```
@@ -49,7 +48,7 @@ Finally, commit `.sddio/` and `sddio_docs/` together with your next change. That
 
 | Situation | Prompt | Why |
 | --------- | ------ | --- |
-| First run, files created | bootstrap | the workspace is empty; the agent derives the first SPEC and records the first open question |
+| First run, files created | first-task | the workspace is empty; the agent waits for coding and writes artifacts only when the task needs them |
 | Only `.sddio/` changed | reconcile | package upgrade; the rules may have changed, the knowledge did not |
 | Nothing changed | none | already up to date |
 | `--dry-run` | none | nothing was written, so there is nothing to hand over |

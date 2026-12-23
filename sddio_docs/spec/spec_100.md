@@ -110,17 +110,16 @@ refs: [ADR-006]
 ---
 id: SPEC-016
 type: requirement
-status: active
-refs: [ADR-009]
+status: deprecated
+refs: [ADR-009, ADR-018]
 ---
 
 ## Bootstrap records at least one open question
 
-- A first view of claims only overstates what the repository proves, so bootstrap writes at least one `DISCUSSION`.
-- It is a floor, not a quota: a question invented to satisfy the rule is a defect.
-- Not in the code: no command can tell an honest gap from a plausible one; the floor exists because silence reads as confidence.
-
-- Check: cd packages/cli && node --test --test-name-pattern="asks for an open question" test/prompt.test.mjs 2>&1 | grep -c '^ok 1 - .*asks for an open question' → 1
+- Superseded by SPEC-019: a fresh init does not create project artifacts before coding begins.
+- The old floor is retained as history, not as a rule for new work.
+- Not in the code: the previous prompt's effect was a workflow choice, not a property of the
+  installer.
 <!-- entry -->
 ---
 id: SPEC-018
@@ -136,3 +135,20 @@ refs: [ADR-011]
 - Not in the code: which hook a project chose is a human decision. That the default must be `none` is a promise about a first run (`SECURITY.md`), not a fact the installer can show.
 
 - Check: cd packages/cli && node --test --test-name-pattern="the default is no hook" test/init.test.mjs 2>&1 | grep -c '^ok 1 - .*the default is no hook' → 1
+<!-- entry -->
+---
+id: SPEC-019
+type: requirement
+status: active
+refs: [ADR-018]
+---
+
+## Artifacts follow implementation
+
+- A fresh init leaves the `sddio_docs/` seeds empty and does not ask for a project-wide baseline.
+- An artifact is written during the coding task that settles knowledge the code cannot carry.
+- If no such knowledge arises, the coding change leaves `sddio_docs/` empty.
+- Not in the code: whether a task needs an artifact depends on its implementation and cannot be
+  known at init.
+
+- Check: cd packages/cli && node --test --test-name-pattern="first-task prompt defers artifacts" test/prompt.test.mjs 2>&1 | grep -c '^ok 1 - .*first-task prompt defers artifacts' → 1

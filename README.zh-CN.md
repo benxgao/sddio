@@ -28,7 +28,7 @@ _哪个 agent 定下来的事，就在那一次写进去；下一个 agent 只�
 $ sddio start
 start  .
 cursor  current
-entries 9 SPEC, 10 ADR, 1 DISC
+entries 10 SPEC, 16 ADR, 1 DISC
 load    SPEC-005  Supported invocation modes  (2 refs)
         ADR-001   Two-root layout: `.sddio/` machine laye...
         SPEC-006  Instructions are package-owned  (2 refs)
@@ -69,6 +69,8 @@ unmentioned 8: .github/workflows/ci.yml, packages/cli/lib/cli.ts, …
 
 sddio 记的是定下来的事。它不知道你哪一刻把事定下来了，所以 `init` 只问一个问题——由谁叫 sddio 去对账——然后把答案存进 `config.json`，当成一条声明。sddio 从不调用这个钩子，也不依赖它：`hooks: []` 就是一个完整答案，工作区会一直旧下去，直到有人手动跑一次检查。
 
+`init` 不会生成项目条目。它只留下空的 `sddio_docs/`，把第一个编码任务交给 agent；agent 在写代码时，只有确实产生了代码本身说不清的长期信息，才写 `SPEC`、`ADR` 或 `DISCUSSION`。
+
 目前只提供一个钩子，[`flow-trail`](https://github.com/benxgao/flow-trail)：一个放在 git 里的文件夹看板，关掉一张卡就是一次 `git mv`，同一个时刻也就是该对账的时候。
 
 | 谁来叫这一声 | 什么时候触发     | 看得见什么       | 会不会顺手写下来         |
@@ -88,7 +90,7 @@ sddio 记的是定下来的事。它不知道你哪一刻把事定下来了，�
 npx -y @sddio/cli@latest init
 ```
 
-**一条命令、答一句、提交一次。** 项目里什么都不用加：CLI 跑在 npm 的缓存里，没有 `package.json` 的仓库——Python、Go、Rust——不需要特殊处理，`node_modules` 也不会出现。`init` 写好脚手架，问一个问题——由谁来让知识保持新鲜，默认是 `none`，想要看板就选 `flow-trail`——然后打印一段提示词。它还会把自己刚跑的这个版本写进 `AGENTS.md` 的 sddio 块，此后每次会话跑的都是同一个版本，而不是那时候的 `latest`：命令本身就是锁文件。想先看看效果，手动跑一次就行。
+**一条命令、答一句、交接一次。** 项目里什么都不用加：CLI 跑在 npm 的缓存里，没有 `package.json` 的仓库——Python、Go、Rust——不需要特殊处理，`node_modules` 也不会出现。`init` 写好脚手架，问一个问题——由谁来让知识保持新鲜，默认是 `none`，想要看板就选 `flow-trail`——然后打印一段「先做编码任务」的提示词。它还会把自己刚跑的这个版本写进 `AGENTS.md` 的 sddio 块，此后每次会话跑的都是同一个版本，而不是那时候的 `latest`：命令本身就是锁文件。想先看看效果，手动跑一次就行。
 
 <details>
 <summary><b>粘给你的 coding agent</b></summary>
@@ -100,20 +102,19 @@ Paste this into your coding agent
 
 Read `.sddio/context/instructions.md` and follow it.
 
-This project has just been initialised with sddio. Before any other work:
+This project has just been initialised with sddio. The workspace is intentionally empty.
+Do not run a project-wide bootstrap, ask initiation questions, or invent SPEC, ADR,
+or DISCUSSION entries before coding.
 
-1. Run the commit check in `.sddio/context/instructions/reconciliation.md`.
-   `config.json` has no baseline yet, so the cursor is `unknown`.
-2. Bootstrap as described in `instructions/bootstrap.md`, but do not describe the
-   code back to me. Record only what the repository cannot say: a reversed
-   decision and why, an outside constraint and its deadline, an abandoned path.
-   At most six SPEC entries, each ending with `Not in the code:`.
-3. Ask me up to three questions whose answers would change future work, and
-   record at least one DISCUSSION (SPEC-016) for what stays open.
+Start with the coding task below. While implementing it:
+1. Read only the entries that `start` or `brief` names for the files you will touch.
+2. Write an artifact only when this task settles durable knowledge that the code cannot
+   say. Keep that artifact in the same change as the implementation.
+3. If the task settles no such knowledge, leave `sddio_docs/` empty.
 
-Report what you recorded, then set `reconcileCursor.lastProcessedCommit` in
-`.sddio/context/config.json` to `HEAD` and commit it with the entries.
-Amending that commit is safe: the baseline is recomputed from history each run.
+After the task, follow `instructions/reconciliation.md`: update the cursor only when
+the same change includes new or changed artifacts. Do not create artifacts merely
+because implementation changed.
 
 Then answer this: <your first task>
 ```

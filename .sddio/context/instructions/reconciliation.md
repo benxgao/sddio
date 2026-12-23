@@ -31,8 +31,8 @@ to compare it with:
 - `behind` — reconcile only the new commits.
 - `recovered` — a rebase, `gc` or a fresh clone removed the cursor; say so, and reconcile from
   the newest knowledge commit instead of treating it as an error.
-- `unknown` — first session, or an unfinished bootstrap: verify the artifacts you touch, not the
-  whole repository.
+- `unknown` — first session, or an unfinished first coding task: verify the artifacts you touch,
+  not the whole repository.
 - `nogit` — skip the check and leave the cursor untouched.
 - No ancestry test is needed: the reference is chosen from `HEAD`, so it always resolves.
 - Report the state and the range; do not reconcile silently.

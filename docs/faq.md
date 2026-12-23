@@ -14,7 +14,7 @@ A small command-line tool, and the habit it's trying to make easy. The habit is 
 
 ## What is spec-driven development?
 
-Writing down what a change has to be true about before writing the code that makes it true, so the requirement can be argued about on its own, by someone who isn't staring at a diff. That idea is older than any of these tools; sddio just applies it at the project level rather than per feature: one standing set of requirements, decisions and open questions, kept roughly current against `HEAD`. It doesn't build a new spec tree for every feature. That part is usually where people quietly give up.
+Writing down what a coding task settles while the code is being made, so the requirement or decision can be argued about on its own, by someone who isn't staring at a diff. That idea is older than any of these tools; sddio just applies it at the project level rather than per feature: one standing set of requirements, decisions and open questions, kept roughly current against `HEAD`. It doesn't build a new spec tree for every feature, and it does not ask for a project-wide baseline before the first task. That part is usually where people quietly give up.
 
 ## Which coding agents does sddio work with?
 
@@ -68,7 +68,7 @@ No. There's no account, no server, no telemetry, no analytics, no update check. 
 
 ## Does it work in an existing project or a monorepo?
 
-Yes, and this is the case most people arrive with. `sddio init --dir <path>` targets any directory, so you can initialise the repo root or a single package; each location gets its own `.sddio/` and `sddio_docs/`. On an existing project the first prompt asks the agent to derive a minimum `SPEC` from the code, tests, config and docs already there, rather than asking you to sit down and retell what you built. It will get some of it wrong. You fix that, and the fix is the first thing worth committing.
+Yes, and this is the case most people arrive with. `sddio init --dir <path>` targets any directory, so you can initialise the repo root or a single package; each location gets its own `.sddio/` and `sddio_docs/`. On an existing project the first prompt leaves the collections empty and starts the first coding task. During that task, the agent writes only the artifacts that the implementation makes necessary, rather than guessing a baseline from code, tests, config and docs before work begins.
 
 ## Do I need a Node project?
 

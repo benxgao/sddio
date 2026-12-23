@@ -40,7 +40,7 @@ Work through this once, then keep it as a checklist for every release.
 
 ## 5. Announce
 
-- [ ] Record a 30-second terminal capture: `init` → paste the prompt → the agent writes `spec/spec_100.md`. Stop before the agent finishes; the point is that the file appears.
+- [ ] Record a 30-second terminal capture: `init` → paste the first-task prompt with a coding task → the agent writes an artifact only when implementation makes it necessary. Stop before the agent finishes; the point is that the file appears during coding, not during setup.
 - [ ] Use the same three beats everywhere: what breaks without it (session amnesia), the one command, the honest limit (nothing fails CI when the workspace drifts).
 - [ ] Keep a fourth beat for readers who will not install it: the three questions, and explicit permission to take them without the CLI. On 少数派 and 掘金 people bookmark an idea, not a command — `README.md#the-three-questions` is written for exactly that.
 - [ ] Channels, in order of fit: r/ClaudeAI and r/ChatGPTCoding, Show HN, 掘金 / 少数派 for the Chinese README, then one or two `awesome-*` lists that actually curate rather than collect.

@@ -6,7 +6,8 @@
 2. Read `writing.md` when you are about to create or change an entry — not before.
 3. Load `instructions/<artifact>.md` only for the artifact you are writing.
 
-If no usable `SPEC` exists, load `instructions/bootstrap.md`.
+If no usable `SPEC` exists, read `instructions/bootstrap.md` only while implementing the
+requested coding task; never run a project-wide bootstrap during initialization.
 
 ## The cursor
 
@@ -55,7 +56,7 @@ Shape test: every line is readable and actionable on its own.
 | SPEC, ADR, DISCUSSION shape | `instructions/spec.md`, `adr.md`, `discussion.md` |
 | Schema and IDs | `instructions/entries.md` |
 | Reconciliation | `instructions/reconciliation.md` |
-| Bootstrap | `instructions/bootstrap.md` |
+| First coding task | `instructions/bootstrap.md` |
 
 ## Rules that apply everywhere
 
